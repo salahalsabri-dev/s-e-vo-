@@ -1,0 +1,15 @@
+name: nike
+on: push
+permissions:
+  contents: write
+jobs:
+  dl:
+    if: "!contains(github.event.head_commit.message, '[img]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          while read s u; do curl -sSL --fail -o "nike/$s.jpg" "$u" || echo "FAIL $s"; done < nike/urls.txt
+          ls nike | wc -l
+          git config user.name bot; git config user.email bot@x
+          git add nike; git commit -m "nike images [img]"; git push
